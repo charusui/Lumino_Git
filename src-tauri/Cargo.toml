@@ -1,0 +1,38 @@
+[package]
+name = "visual-rag-assistant"
+version = "0.0.0"
+description = "A Visual RAG Desktop Assistant"
+authors = ["you"]
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2.0.0", features = [] }
+
+[dependencies]
+tauri = { version = "2.0.0", features = [] }
+tauri-plugin-shell = "2.0.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+screenshots = "0.8.4"
+base64 = "0.22"
+image = "0.24"
+# ADD THESE TWO FOR AI:
+reqwest = { version = "0.12", features = ["json"] }
+dotenv = "0.15"
+# ADD THIS LINE:
+enigo = "0.3.0"
+tauri-plugin-global-shortcut = "2.3.1"
+rdev = "0.5.3"
+arboard = "3.6.1"
+# 1. WebSocket Client (for Gemini Live API)
+# "native-tls" feature is CRITICAL for wss:// (encrypted) connections
+tokio-tungstenite = { version = "0.28.0", features = ["native-tls"] }
+
+# 2. Async Utilities (for Stream/Sink handling)
+futures-util = "0.3.31"
+
+# 3. URL Parsing (to safely parse the API endpoint)
+url = "2.5.8"
+# Add this:
+tokio = { version = "1", features = ["full"] }
+winapi = { version = "0.3.9", features = ["winuser", "windef", "impl-default"] }

@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: transparent;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+}
+
+/* Enhanced Glassmorphism */
+.glass-panel {
+  /* Darker background for better readability */
+  background: rgba(15, 15, 18, 0.95); 
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  
+  /* Subtle border to pop against dark wallpapers/VS Code */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  
+  /* Deep shadow for depth */
+  box-shadow: 
+    0 0 0 1px rgba(0,0,0,0.5), 
+    0 20px 50px -10px rgba(0, 0, 0, 0.7);
+}
+
+/* Smooth fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* --- Ghost Theme Scrollbar --- */
+/* Matches the .custom-scrollbar class used in your App.tsx */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;  /* Slimmer width */
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02); /* Very subtle track */
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.3); /* Purple-tinted grey (matches your accent) */
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.6); /* Brighter purple on hover */
+}
